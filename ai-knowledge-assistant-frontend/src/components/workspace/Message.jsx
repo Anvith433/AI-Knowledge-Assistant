@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import { Check, Copy } from 'lucide-react';
+import { Check, Copy, FileText } from 'lucide-react';
 import Avatar from '../ui/Avatar';
 import { LogoMark } from '../ui/Logo';
 import { formatTime, relativeDay } from '../../utils/format';
@@ -81,7 +81,7 @@ export function TypingIndicator() {
   );
 }
 
-export function MessagePair({ message, userName, showDay }) {
+export function MessagePair({ message, userName, showDay, showDocument }) {
   return (
     <div id={`msg-${message.id}`} className="scroll-mt-24 space-y-6">
       {showDay && (
@@ -90,6 +90,14 @@ export function MessagePair({ message, userName, showDay }) {
           {relativeDay(message.createdAt)}
           <span className="h-px flex-1 bg-line" />
         </div>
+      )}
+      {showDocument && (
+        <p className="flex min-w-0 items-center justify-center gap-1.5 text-xs font-medium text-ink-faint">
+          <FileText className="h-3.5 w-3.5 shrink-0" />
+          <span className="truncate" title={message.documentName}>
+            About {message.documentName}
+          </span>
+        </p>
       )}
       <UserBubble text={message.question} userName={userName} time={formatTime(message.createdAt)} />
       <AssistantMessage text={message.answer} />

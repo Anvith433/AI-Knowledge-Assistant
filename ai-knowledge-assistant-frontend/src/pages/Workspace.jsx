@@ -54,18 +54,18 @@ export default function Workspace() {
     deleteDocument,
   } = useDocument(notify);
 
-  const { messages, pendingQuestion, isAsking, loading: chatLoading, askQuestion, fetchHistory, clearMessages } = useChat(notify);
+  const { messages, pendingQuestion, isAsking, loading: chatLoading, askQuestion, fetchHistory } = useChat(notify, activeDoc?.fileName);
 
   useEffect(() => {
     fetchDocument();
     fetchHistory();
   }, [fetchDocument, fetchHistory]);
 
-  // Keep the newest message in view
+  // Keep the newest message in view, or the upload area when there is no document
   useEffect(() => {
     const el = scrollRef.current;
-    if (el) el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' });
-  }, [messages.length, pendingQuestion]);
+    if (el) el.scrollTo({ top: activeDoc ? el.scrollHeight : 0, behavior: 'smooth' });
+  }, [messages.length, pendingQuestion, activeDoc]);
 
   const handleUpload = useCallback(
     async (file) => {
@@ -82,7 +82,6 @@ export default function Workspace() {
     const ok = await deleteDocument(activeDoc.id);
     if (ok) {
       setIsDeleteOpen(false);
-      clearMessages();
     }
   };
 
@@ -100,32 +99,40 @@ export default function Workspace() {
   const isLoading = docLoading || chatLoading;
   const hasThread = messages.length > 0 || pendingQuestion;
 
+  const thread = hasThread && (
+    <div className="space-y-10 py-6">
+      {messages.map((m, i) => (
+        <MessagePair
+          key={m.id}
+          message={m}
+          userName={user?.fullName}
+          showDay={i === 0 || dayLabel(m.createdAt) !== dayLabel(messages[i - 1].createdAt)}
+          showDocument={Boolean(m.documentName) && m.documentName !== messages[i - 1]?.documentName}
+        />
+      ))}
+      {pendingQuestion && (
+        <div className="space-y-6">
+          <UserBubble text={pendingQuestion} userName={user?.fullName} />
+          <TypingIndicator />
+        </div>
+      )}
+    </div>
+  );
+
   let body;
   if (isLoading) {
     body = <ThreadSkeleton />;
   } else if (!activeDoc) {
-    body = <UploadDropzone onUpload={handleUpload} isUploading={isUploading} progress={uploadProgress} userName={name} />;
+    body = (
+      <>
+        <UploadDropzone onUpload={handleUpload} isUploading={isUploading} progress={uploadProgress} userName={name} />
+        {thread}
+      </>
+    );
   } else if (!hasThread) {
     body = <Welcome userName={name} documentName={activeDoc.fileName} onPick={askQuestion} disabled={isAsking} />;
   } else {
-    body = (
-      <div className="space-y-10 py-6">
-        {messages.map((m, i) => (
-          <MessagePair
-            key={m.id}
-            message={m}
-            userName={user?.fullName}
-            showDay={i === 0 || dayLabel(m.createdAt) !== dayLabel(messages[i - 1].createdAt)}
-          />
-        ))}
-        {pendingQuestion && (
-          <div className="space-y-6">
-            <UserBubble text={pendingQuestion} userName={user?.fullName} />
-            <TypingIndicator />
-          </div>
-        )}
-      </div>
-    );
+    body = thread;
   }
 
   return (

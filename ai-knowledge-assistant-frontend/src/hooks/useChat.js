@@ -3,7 +3,7 @@ import { chatApi } from '../services/api';
 
 const byOldestFirst = (a, b) => new Date(a.createdAt) - new Date(b.createdAt);
 
-export const useChat = (onNotify) => {
+export const useChat = (onNotify, documentName) => {
   const [messages, setMessages] = useState([]);
   const [pendingQuestion, setPendingQuestion] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -32,7 +32,7 @@ export const useChat = (onNotify) => {
         const res = await chatApi.askQuestion(text);
         setMessages((list) => [
           ...list,
-          { id: `local-${Date.now()}`, question: text, answer: res.answer, createdAt: new Date().toISOString() },
+          { id: `local-${Date.now()}`, question: text, answer: res.answer, createdAt: new Date().toISOString(), documentName },
         ]);
         return true;
       } catch (err) {
@@ -42,10 +42,8 @@ export const useChat = (onNotify) => {
         setPendingQuestion(null);
       }
     },
-    [onNotify]
+    [onNotify, documentName]
   );
-
-  const clearMessages = useCallback(() => setMessages([]), []);
 
   return {
     messages,
@@ -54,6 +52,5 @@ export const useChat = (onNotify) => {
     loading,
     askQuestion,
     fetchHistory,
-    clearMessages,
   };
 };

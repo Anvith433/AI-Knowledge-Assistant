@@ -8,6 +8,7 @@ public class ChatHistoryResponse {
     private String question;
     private String answer;
     private LocalDateTime createdAt;
+    private String documentName;
 
     public ChatHistoryResponse() {
     }
@@ -15,12 +16,14 @@ public class ChatHistoryResponse {
     public ChatHistoryResponse(Long id,
                                String question,
                                String answer,
-                               LocalDateTime createdAt) 
+                               LocalDateTime createdAt,
+                               String documentName) 
     {
         this.id = id;
         this.question = question;
         this.answer = answer;
         this.createdAt = createdAt;
+        this.documentName = documentName;
     }
 
     public Long getId() 
@@ -60,5 +63,15 @@ public class ChatHistoryResponse {
     public void setCreatedAt(LocalDateTime createdAt) 
     {
         this.createdAt = createdAt;
+    }
+
+    public String getDocumentName() 
+    {
+        return documentName;
+    }
+
+    public void setDocumentName(String documentName) 
+    {
+        this.documentName = documentName;
     }
 }

@@ -26,8 +26,8 @@ export default function DeleteDialog({ isOpen, fileName, onConfirm, onCancel, is
           Remove this document?
         </h3>
         <p className="mt-2 text-[15px] leading-relaxed text-ink-soft">
-          <span className="font-semibold text-ink">{fileName}</span> and everything I learned from it will be removed, along with the
-          conversation about it. You can always upload a new one afterwards.
+          <span className="font-semibold text-ink">{fileName}</span> and everything I learned from it will be removed. Your
+          conversations stay in your history, and you can upload a new document afterwards.
         </p>
         <div className="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
           <button ref={cancelRef} type="button" onClick={onCancel} disabled={isDeleting} className="btn-outline">

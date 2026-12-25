@@ -15,7 +15,7 @@ The application allows users to upload a PDF document and ask questions in natur
 - 🤖 AI-powered question answering
 - 💬 Chat history management
 - 🗑️ Delete uploaded documents
-- 🧹 Automatic cleanup of vectors and chat history
+- 🧹 Automatic cleanup of vectors when a document is deleted (chat history is kept)
 - 🌐 React Frontend
 - 📚 Swagger API Documentation
 - 🔐 Sign up / Login with JWT authentication
@@ -387,7 +387,7 @@ Stores document chunks and vector embeddings.
 
 ### chat_entity
 
-Stores user questions and AI responses (linked to the user who asked).
+Stores user questions and AI responses (linked to the user who asked, with the name of the document).
 
 ### app_users
 
