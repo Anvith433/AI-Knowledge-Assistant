@@ -53,7 +53,7 @@ The application allows users to upload a PDF document and ask questions in natur
 
 1. Upload a PDF.
 2. The application extracts text from the document.
-3. The text is divided into smaller chunks.
+3. The text is split recursively (paragraphs, sentences, lines, then words) into chunks of up to 500 tokens, with a 100-token overlap.
 4. Each chunk is converted into an embedding using **nomic-embed-text**.
 5. Embeddings are stored in **PostgreSQL PGVector**.
 6. When a user asks a question:
@@ -138,7 +138,7 @@ AI-KNOWLEDGE-ASSISTANT-PROJECT
 ## Ingestion Module
 
 - Extract text using PDFBox
-- Split document into chunks
+- Split document into chunks with recursive, token-based chunking and overlap
 - Generate embeddings
 - Store embeddings in PGVector
 
