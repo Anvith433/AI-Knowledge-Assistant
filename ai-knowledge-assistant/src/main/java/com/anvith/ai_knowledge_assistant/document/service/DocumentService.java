@@ -1,5 +1,4 @@
 package com.anvith.ai_knowledge_assistant.document.service;
-import com.anvith.ai_knowledge_assistant.chat.repository.ChatRepository;
 import com.anvith.ai_knowledge_assistant.document.dto.DeleteDocumentResponse;
 import com.anvith.ai_knowledge_assistant.document.dto.DocumentMetaDataResponse;
 import com.anvith.ai_knowledge_assistant.document.dto.UploadDocumentResponse;
@@ -30,9 +29,6 @@ public class DocumentService {
 
     @Autowired
     private VectorStoreRepository vectorStoreRepository;
-
-    @Autowired
-    private ChatRepository chatRepository;
 
     /**
      * Upload a new PDF document.
@@ -117,8 +113,8 @@ public class DocumentService {
      * Delete active document.
      * Also removes:
      * 1. Vector embeddings
-     * 2. Chat history
-     * 3. Document metadata
+     * 2. Document metadata
+     * Chat history is kept, because it belongs to the users.
      */
     @Transactional
     public DeleteDocumentResponse deleteDocument(Long documentId) {
@@ -132,9 +128,6 @@ public class DocumentService {
 
         // Delete all vector embeddings
         vectorStoreRepository.deleteVectorsByDocumentId(documentId);
-
-        // Delete complete chat history
-        chatRepository.deleteAll();
 
         // Delete document metadata
         documentRepository.delete(document);

@@ -1,7 +1,7 @@
 package com.anvith.ai_knowledge_assistant.ingestion.service;
 import org.springframework.ai.document.Document;
 import org.springframework.ai.reader.pdf.PagePdfDocumentReader;
-import org.springframework.ai.transformer.splitter.TokenTextSplitter;
+import org.springframework.ai.transformer.splitter.TextSplitter;
 import org.springframework.ai.vectorstore.VectorStore;
 import org.springframework.core.io.ByteArrayResource;
 import org.springframework.stereotype.Service;
@@ -15,6 +15,9 @@ public class DocumentIngestionService {
 
     @Autowired
     private VectorStore vectorStore;
+
+    @Autowired
+    private TextSplitter textSplitter;
 
     public void ingest(
             MultipartFile file,
@@ -31,11 +34,8 @@ public class DocumentIngestionService {
         List<Document> documents =
                 pdfReader.read();
 
-        TokenTextSplitter splitter =
-                new TokenTextSplitter();
-
         List<Document> chunks =
-                splitter.split(documents);
+                textSplitter.split(documents);
 
         /*
             Attach metadata to every chunk

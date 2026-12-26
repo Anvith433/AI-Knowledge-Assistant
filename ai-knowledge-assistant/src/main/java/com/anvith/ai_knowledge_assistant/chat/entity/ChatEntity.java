@@ -35,4 +35,9 @@ public class ChatEntity {
     @Column(name = "user_id")
     private Long userId;
 
+    // PDF the question was about. Stored as text so it stays readable after the PDF is deleted
+    // (nullable for rows created before this column existed)
+    @Column(name = "document_name")
+    private String documentName;
+
 }
